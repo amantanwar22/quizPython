@@ -55,7 +55,6 @@ const questions = [
     correct: "c"
   },
 
-  // ===== Python Part 2 =====
 
   {
     code: "Python-6",
@@ -113,7 +112,7 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 3 =====
+
 
   {
     code: "Python-11",
@@ -171,7 +170,7 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 4 =====
+
 
   {
     code: "Python-16",
@@ -229,7 +228,7 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 5 =====
+ 
 
   {
     code: "Python-21",
@@ -287,7 +286,6 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 6 =====
 
   {
     code: "Python-26",
@@ -345,7 +343,7 @@ const questions = [
     correct: "c"
   },
 
-  // ===== Python Part 7 =====
+
 
   {
     code: "Python-31",
@@ -403,7 +401,6 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 8 =====
 
   {
     code: "Python-36",
@@ -461,7 +458,7 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 9 =====
+
 
   {
     code: "Python-41",
@@ -519,7 +516,7 @@ const questions = [
     correct: "b"
   },
 
-  // ===== Python Part 10 =====
+
 
   {
     code: "Python-46",
@@ -2552,8 +2549,6 @@ function renderAllQuestions() {
 }
 
 
-
-
 $(document).on("click", ".option", function () {
 
   const btn = $(this);
@@ -2563,10 +2558,17 @@ $(document).on("click", ".option", function () {
   const correct = qDiv.data("correct");
   const code = qDiv.data("code");
 
-  qDiv.find(".option").addClass("disabled");//diabled the options now as work is done
+  qDiv.find(".option").addClass("disabled");
 
   
-  const scoreText =clicked === correct? `(${code}, +20)`: `(${code}, -5)`;
+  let scoreText = "";
+  if(clicked===correct){
+    scoreText = `(${code}, +20)`;
+  }
+  else{
+    const correctOptionText = qDiv.find(`[data-answer='${correct}']`).text();
+    scoreText = `(${code}, -5) | Correct answer: ${correctOptionText}`;
+  }
 
   qDiv.find(".answer-display").text(scoreText);
 });
